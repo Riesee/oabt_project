@@ -29,7 +29,7 @@ func RegisterRoutes() *http.ServeMux {
 		var testCount, questionCount int
 		database.DB.QueryRow("SELECT COUNT(*) FROM tests").Scan(&testCount)
 		database.DB.QueryRow("SELECT COUNT(*) FROM questions").Scan(&questionCount)
-		fmt.Fprintf(w, "OABT Backend Running (UUID v7)\nDatabase Stats:\n- Total Tests: %d\n- Total Questions: %d\n\nTo perform a fresh sync, visit /api/v1/debug/sync-public?clean=true", testCount, questionCount)
+		fmt.Fprintf(w, "OABT Backend Running (UUID v7)\nDatabase Stats:\n- Total Tests: %d\n- Total Questions: %d", testCount, questionCount)
 	}))
 
 	mux.HandleFunc("/register", wrap(handlers.RegisterHandler))
@@ -62,7 +62,7 @@ func RegisterRoutes() *http.ServeMux {
 		}
 	}))))
 	mux.HandleFunc("/api/v1/admin/sync", wrap(middleware.AuthMiddleware(middleware.RequireAdmin(handlers.SyncQuestionsHandler))))
-	mux.HandleFunc("/api/v1/debug/db-stats", wrap(handlers.DBStatsHandler))
+	mux.HandleFunc("/api/v1/debug/db-stats", wrap(middleware.AuthMiddleware(middleware.RequireAdmin(handlers.DBStatsHandler))))
 	mux.HandleFunc("/api/v1/debug/categories", wrap(func(w http.ResponseWriter, r *http.Request) {
 		middleware.EnableCors(&w)
 
@@ -95,7 +95,6 @@ func RegisterRoutes() *http.ServeMux {
 			"categories": categories,
 		})
 	}))
-	mux.HandleFunc("/api/v1/debug/sync-public", wrap(handlers.SyncQuestionsHandler))
 	mux.HandleFunc("/api/v1/test/random-unsolved", wrap(handlers.GetRandomUnsolvedTestHandler))
 
 	return mux
