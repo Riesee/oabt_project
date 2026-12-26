@@ -1,5 +1,10 @@
 {
 	"dependencies": {
 		"@react-navigation/stack": "^7.6.13"
+	},
+	"pnpm": {
+		"overrides": {
+			"cross-spawn@>=7.0.0 <7.1.1": "^7.1.1"
+		}
 	}
 }
