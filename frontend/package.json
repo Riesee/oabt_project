@@ -36,5 +36,11 @@
     "@types/react": "~19.1.0",
     "typescript": "~5.9.2"
   },
-  "private": true
+  "private": true,
+  "pnpm": {
+    "overrides": {
+      "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1",
+      "tar": "^8.0.2"
+    }
+  }
 }
